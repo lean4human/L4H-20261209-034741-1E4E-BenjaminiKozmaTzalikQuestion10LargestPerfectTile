@@ -24,6 +24,30 @@
           "value": "这道题要求确定一个格点集在每个非空子集都能通过平移铺满格的条件下可以有多大。精确的维度关系刻画了这个条件对格点集大小的限制。"
         }
       },
+      "review": {
+        "boundary_cases": "Single points tile by all shifts. The empty set is vacuously perfect because there is no nonempty subset. Infinite sets, if present, are countably infinite, and attainment at ⊤ requires an infinite perfect set.",
+        "correspondence": {
+          "conclusion": "At each dimension the proposed largest cardinality is a universal upper bound and is attained.",
+          "correspondence": "Coordinates are identified with functions on Fin d. Subtracting the shift gives membership in the original tile, and Set.encard gives the cardinality order of subsets of this countable lattice.",
+          "definitions": "Translations cover the lattice without overlap exactly when each point has a unique shift t with x − t in the tile. A perfect set satisfies this condition for every nonempty subset.",
+          "hypotheses": "The dimensions are all d ≥ 2. The perfect set, its subsets and the shift sets are arbitrary subsets of the corresponding lattice.",
+          "reviewer": "site-review-SOgJPk3bLmMNtfmgTnFONGqWqM8X6lXm_rfD3fRR9WU",
+          "scope": "This is the full extremal question in arXiv v2. Question 9 concerns counting and cardinality restrictions for individual tiles among powers of two in dimension one.",
+          "source_statement": "Benjamini, Kozma, and Tzalik, The number of tiles of ℤᵈ, arXiv:2303.07956v2, §3, Question 10, p. 6, with the definition in §1, p. 1."
+        },
+        "dependencies": "The frozen Lean target uses the two Mathlib imports Mathlib.Algebra.Group.Pi.Basic and Mathlib.Data.Set.Card. It elaborated with Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+        "domains": "Natural dimensions d ≥ 2, pointwise integer lattice Fin d → ℤ, arbitrary subsets of that lattice, and ℕ∞ for their cardinalities.",
+        "evidence": {
+          "audit_sha256": "ed949217fe05cfbeea9b946cbad96c88c4f4d4f71eed108768df112084a2a042",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7c9c3628f3f652047df0d5e2da858760a9022ff8e4dfbe76e9528c9375a00565"
+        },
+        "nonvacuity": "Every dimension in range has singleton perfect sets, and d = 2 supplies the first instance of the quantified problem.",
+        "preparer": "site-publication-22a41c598d5dbbcf734e0bf6bb481beca72d2309",
+        "reviewer": "site-review-SOgJPk3bLmMNtfmgTnFONGqWqM8X6lXm_rfD3fRR9WU",
+        "source_sha256": "ee6a4c609d32b31fef36be13f58a044f0228ef588950a101d370eb6e4dd375be",
+        "target_digest": "32849210ef9f2c4db992596315e81faab3f94b094792c6d7a24cfb5e8e3f3b24"
+      },
       "source": {
         "authors": [
           "Itai Benjamini",
@@ -36,7 +60,7 @@
         "revision": "22a41c598d5dbbcf734e0bf6bb481beca72d2309",
         "sha256": "ee6a4c609d32b31fef36be13f58a044f0228ef588950a101d370eb6e4dd375be"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "32849210ef9f2c4db992596315e81faab3f94b094792c6d7a24cfb5e8e3f3b24"
     }
   }

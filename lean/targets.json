@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-034741-1E4E-BenjaminiKozmaTzalikQuestion10LargestPerfectTile",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $d\\ge 2$, determine the largest cardinality $m(d)$ of a perfect subset of $\\mathbb Z^d$.\n\nA set $A\\subseteq\\mathbb Z^d$ tiles $\\mathbb Z^d$ by translations if there is a set of translation vectors $T\\subseteq\\mathbb Z^d$ such that the translates $A+t$, for $t\\in T$, are pairwise disjoint and have union $\\mathbb Z^d$. A set $S\\subseteq\\mathbb Z^d$ is perfect if every nonempty subset $A\\subseteq S$ tiles $\\mathbb Z^d$ by translations.\n\nDetermine $m(d)$ by establishing that every perfect set has cardinality at most $m(d)$ and that some perfect set has cardinality exactly $m(d)$.",
+          "title": "Benjamini–Kozma–Tzalik Question 10 on the largest perfect subset of the integer lattice",
+          "value": "The question asks how large a lattice set can be when each of its nonempty subsets admits a translational tiling. The exact dependence on dimension measures how restrictive this hereditary condition is."
+        },
+        "zh": {
+          "statement": "对每个整数 $d\\ge 2$，确定 $\\mathbb Z^d$ 中完美子集的最大基数 $m(d)$。\n\n若存在平移向量集 $T\\subseteq\\mathbb Z^d$，使得各个平移集 $A+t$（$t\\in T$）两两不交且并集为 $\\mathbb Z^d$，就称 $A\\subseteq\\mathbb Z^d$ 能通过平移铺满 $\\mathbb Z^d$。若 $S\\subseteq\\mathbb Z^d$ 的每个非空子集 $A\\subseteq S$ 都能通过平移铺满 $\\mathbb Z^d$，就称 $S$ 为完美集。\n\n求出 $m(d)$，证明每个完美集的基数都至多为 $m(d)$，并且存在基数恰为 $m(d)$ 的完美集。",
+          "title": "整数格中完美子集的最大基数（Benjamini–Kozma–Tzalik 第 10 问）",
+          "value": "这道题要求确定一个格点集在每个非空子集都能通过平移铺满格的条件下可以有多大。精确的维度关系刻画了这个条件对格点集大小的限制。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Itai Benjamini",
+          "Gady Kozma",
+          "Elad Tzalik"
+        ],
+        "locator": "§3, Question 10, p. 6. Section 1, p. 1, defines tiling by a disjoint union of translates.",
+        "path": "README.md",
+        "prior_credit": "Benjamini, Kozma, and Tzalik pose the higher-dimensional question. They give the one-dimensional maximum of 3 as a consequence of Donald J. Newman’s Tesselation of integers (1977), their reference [4].",
+        "revision": "22a41c598d5dbbcf734e0bf6bb481beca72d2309",
+        "sha256": "ee6a4c609d32b31fef36be13f58a044f0228ef588950a101d370eb6e4dd375be"
+      },
+      "state": "preparing",
+      "target_digest": "32849210ef9f2c4db992596315e81faab3f94b094792c6d7a24cfb5e8e3f3b24"
+    }
+  }
 }

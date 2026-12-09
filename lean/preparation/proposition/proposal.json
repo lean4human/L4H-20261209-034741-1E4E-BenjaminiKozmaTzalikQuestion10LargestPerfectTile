@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A set $A\\subseteq\\mathbb Z^d$ tiles $\\mathbb Z^d$ by translations if there is a set of translation vectors $T\\subseteq\\mathbb Z^d$ such that the translates $A+t$, for $t\\in T$, are pairwise disjoint and have union $\\mathbb Z^d$.",
+      "id": "translation-partition",
+      "lean_fragment": "∃ T : Set (Fin d → ℤ), ∀ x : Fin d → ℤ, ∃! t, t ∈ T ∧ x - t ∈ A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $S\\subseteq\\mathbb Z^d$ is perfect if every nonempty subset $A\\subseteq S$ tiles $\\mathbb Z^d$ by translations.",
+      "id": "hereditary-tiling",
+      "lean_fragment": "∀ A : Set (Fin d → ℤ), A ⊆ S → A.Nonempty → BKTPerfectTile.Tiles A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $d\\ge 2$, determine the largest cardinality $m(d)$ of a perfect subset of $\\mathbb Z^d$.",
+      "id": "higher-dimensions",
+      "lean_fragment": "∃ answer : ℕ → ℕ∞, ∀ d : ℕ, 2 ≤ d → BKTPerfectTile.IsLargestSize d (answer d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every perfect set has cardinality at most $m(d)$",
+      "id": "universal-bound",
+      "lean_fragment": "∀ S : Set (Fin d → ℤ), BKTPerfectTile.Perfect S → S.encard ≤ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "some perfect set has cardinality exactly $m(d)$",
+      "id": "attainment",
+      "lean_fragment": "∃ S : Set (Fin d → ℤ), BKTPerfectTile.Perfect S ∧ S.encard = m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-22a41c598d5dbbcf734e0bf6bb481beca72d2309",
+  "reading": {
+    "en": {
+      "contribution": "The target records the exact extremal problem in every dimension at least two. An answer supplies a bound on all perfect sets and a perfect set reaching that bound in each dimension.",
+      "credit": "Itai Benjamini, Gady Kozma, and Elad Tzalik pose this question in arXiv:2303.07956v2, §3, Question 10, p. 6. The journal version preserves it on p. 7, DOI 10.37236/14513. The authors attribute the separate dimension-one maximum of three to Donald J. Newman’s Tesselation of integers (1977), reference [4] in v2 and [7] in the journal version.",
+      "motivation": "A perfect set has the hereditary property that each of its nonempty subsets admits a translational tiling of the lattice. Question 10 asks how this property limits the set’s cardinality as a function of dimension.",
+      "statement": "For each integer $d\\ge 2$, determine the largest cardinality $m(d)$ of a perfect subset of $\\mathbb Z^d$.\n\nA set $A\\subseteq\\mathbb Z^d$ tiles $\\mathbb Z^d$ by translations if there is a set of translation vectors $T\\subseteq\\mathbb Z^d$ such that the translates $A+t$, for $t\\in T$, are pairwise disjoint and have union $\\mathbb Z^d$. A set $S\\subseteq\\mathbb Z^d$ is perfect if every nonempty subset $A\\subseteq S$ tiles $\\mathbb Z^d$ by translations.\n\nDetermine $m(d)$ by establishing that every perfect set has cardinality at most $m(d)$ and that some perfect set has cardinality exactly $m(d)$.",
+      "title": "Benjamini–Kozma–Tzalik Question 10 on the largest perfect subset of the integer lattice"
+    },
+    "zh": {
+      "contribution": "目标刻画每个至少为二的维度中的精确极值。解答需要证明所有完美集的基数上界，并在各维度给出达到相应上界的完美集。",
+      "credit": "Itai Benjamini、Gady Kozma 与 Elad Tzalik 在 arXiv:2303.07956v2 第 3 节第 6 页提出第 10 问。DOI 10.37236/14513 的期刊版在第 7 页保留该问。作者把一维最大值 3 归于 Donald J. Newman 1977 年的《Tesselation of integers》，为预印本参考文献 [4] 和期刊版参考文献 [7]。",
+      "motivation": "完美集的每个非空子集都能通过平移铺满整个整数格。第 10 问要求确定这个条件下集合的最大基数怎样随维度变化。",
+      "statement": "对每个整数 $d\\ge 2$，确定 $\\mathbb Z^d$ 中完美子集的最大基数 $m(d)$。\n\n若存在平移向量集 $T\\subseteq\\mathbb Z^d$，使得各个平移集 $A+t$（$t\\in T$）两两不交且并集为 $\\mathbb Z^d$，就称 $A\\subseteq\\mathbb Z^d$ 能通过平移铺满 $\\mathbb Z^d$。若 $S\\subseteq\\mathbb Z^d$ 的每个非空子集 $A\\subseteq S$ 都能通过平移铺满 $\\mathbb Z^d$，就称 $S$ 为完美集。\n\n求出 $m(d)$，证明每个完美集的基数都至多为 $m(d)$，并且存在基数恰为 $m(d)$ 的完美集。",
+      "title": "整数格中完美子集的最大基数（Benjamini–Kozma–Tzalik 第 10 问）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-034741-1E4E-BenjaminiKozmaTzalikQuestion10LargestPerfectTile",
+  "review_scope": {
+    "boundary_cases": "Single points tile by all shifts. The empty set is vacuously perfect because there is no nonempty subset. Infinite sets, if present, are countably infinite, and attainment at ⊤ requires an infinite perfect set.",
+    "correspondence": {
+      "conclusion": "At each dimension the proposed largest cardinality is a universal upper bound and is attained.",
+      "correspondence": "Coordinates are identified with functions on Fin d. Subtracting the shift gives membership in the original tile, and Set.encard gives the cardinality order of subsets of this countable lattice.",
+      "definitions": "Translations cover the lattice without overlap exactly when each point has a unique shift t with x − t in the tile. A perfect set satisfies this condition for every nonempty subset.",
+      "hypotheses": "The dimensions are all d ≥ 2. The perfect set, its subsets and the shift sets are arbitrary subsets of the corresponding lattice.",
+      "reviewer": "site-review-SOgJPk3bLmMNtfmgTnFONGqWqM8X6lXm_rfD3fRR9WU",
+      "scope": "This is the full extremal question in arXiv v2. Question 9 concerns counting and cardinality restrictions for individual tiles among powers of two in dimension one.",
+      "source_statement": "Benjamini, Kozma, and Tzalik, The number of tiles of ℤᵈ, arXiv:2303.07956v2, §3, Question 10, p. 6, with the definition in §1, p. 1."
+    },
+    "dependencies": "The frozen Lean target uses the two Mathlib imports Mathlib.Algebra.Group.Pi.Basic and Mathlib.Data.Set.Card. It elaborated with Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "Natural dimensions d ≥ 2, pointwise integer lattice Fin d → ℤ, arbitrary subsets of that lattice, and ℕ∞ for their cardinalities.",
+    "nonvacuity": "Every dimension in range has singleton perfect sets, and d = 2 supplies the first instance of the quantified problem.",
+    "preparer": "site-publication-22a41c598d5dbbcf734e0bf6bb481beca72d2309",
+    "reviewer": "site-review-SOgJPk3bLmMNtfmgTnFONGqWqM8X6lXm_rfD3fRR9WU",
+    "source_sha256": "ee6a4c609d32b31fef36be13f58a044f0228ef588950a101d370eb6e4dd375be",
+    "target_digest": "32849210ef9f2c4db992596315e81faab3f94b094792c6d7a24cfb5e8e3f3b24"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Itai Benjamini",
+      "Gady Kozma",
+      "Elad Tzalik"
+    ],
+    "locator": "§3, Question 10, p. 6. Section 1, p. 1, defines tiling by a disjoint union of translates.",
+    "path": "README.md",
+    "prior_credit": "Benjamini, Kozma, and Tzalik pose the higher-dimensional question. They give the one-dimensional maximum of 3 as a consequence of Donald J. Newman’s Tesselation of integers (1977), their reference [4].",
+    "revision": "22a41c598d5dbbcf734e0bf6bb481beca72d2309",
+    "sha256": "ee6a4c609d32b31fef36be13f58a044f0228ef588950a101d370eb6e4dd375be"
+  },
+  "source_digest": "ee6a4c609d32b31fef36be13f58a044f0228ef588950a101d370eb6e4dd375be",
+  "sources": {
+    "README.md": {
+      "sha256": "ee6a4c609d32b31fef36be13f58a044f0228ef588950a101d370eb6e4dd375be"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Pi.Basic\nimport Mathlib.Data.Set.Card\n\n/-- A tile gives each lattice point exactly one containing translate. -/\ndef BKTPerfectTile.Tiles {d : ℕ} (A : Set (Fin d → ℤ)) : Prop :=\n  ∃ T : Set (Fin d → ℤ), ∀ x : Fin d → ℤ, ∃! t, t ∈ T ∧ x - t ∈ A\n\n/-- Every nonempty subset of a perfect set tiles the whole lattice. -/\ndef BKTPerfectTile.Perfect {d : ℕ} (S : Set (Fin d → ℤ)) : Prop :=\n  ∀ A : Set (Fin d → ℤ), A ⊆ S → A.Nonempty → BKTPerfectTile.Tiles A\n\n/-- An exact answer is a common upper bound attained by a perfect set. -/\ndef BKTPerfectTile.IsLargestSize (d : ℕ) (m : ℕ∞) : Prop :=\n  (∀ S : Set (Fin d → ℤ), BKTPerfectTile.Perfect S → S.encard ≤ m) ∧\n    ∃ S : Set (Fin d → ℤ), BKTPerfectTile.Perfect S ∧ S.encard = m\n\n/-- Benjamini–Kozma–Tzalik, arXiv:2303.07956v2, Question 10, page 6. -/\ndef wishpool_target_prop : Prop :=\n  ∃ answer : ℕ → ℕ∞, ∀ d : ℕ, 2 ≤ d → BKTPerfectTile.IsLargestSize d (answer d)\n",
+    "state": "preparing",
+    "target_digest": "32849210ef9f2c4db992596315e81faab3f94b094792c6d7a24cfb5e8e3f3b24"
+  },
+  "target_id": "proposition"
+}

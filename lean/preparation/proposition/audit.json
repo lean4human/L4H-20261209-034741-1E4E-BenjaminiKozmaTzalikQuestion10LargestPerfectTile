@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty set cannot tile since the lattice contains zero. A singleton tiles using the whole lattice as shifts.",
+      "clause": "translation-partition",
+      "conclusion": "Unique membership in an indexed translate gives both coverage and pairwise disjointness, as required in §1.",
+      "definitions": "Coordinatewise subtraction makes x − t ∈ A equivalent to x ∈ A + t.",
+      "dependencies": "Pointwise addition and subtraction on Fin d → ℤ and Lean’s unique-existence quantifier.",
+      "hypotheses": "A and T are sets of integer lattice points, with arbitrary cardinality.",
+      "nonvacuity": "For A = {a}, the unique shift for x is x − a.",
+      "quantifiers": "For each tile candidate there is a set of shifts, and every lattice point has exactly one shift in that set.",
+      "scope_and_credit": "Itai Benjamini, Gady Kozma, and Elad Tzalik pose this question in arXiv:2303.07956v2, §3, Question 10, p. 6. The journal version preserves it on p. 7, DOI 10.37236/14513. The authors attribute the separate dimension-one maximum of three to Donald J. Newman’s Tesselation of integers (1977), reference [4] in v2 and [7] in the journal version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set is vacuously perfect, and a nonempty S must itself tile.",
+      "clause": "hereditary-tiling",
+      "conclusion": "Perfection is precisely the universal tiling property over nonempty subsets in Question 10.",
+      "definitions": "Perfect uses the same translational tiling predicate as §1.",
+      "dependencies": "The preceding Tiles predicate and Mathlib’s Set.Nonempty.",
+      "hypotheses": "The hypotheses are A ⊆ S and A.Nonempty.",
+      "nonvacuity": "Every singleton is perfect since its only nonempty subset is itself.",
+      "quantifiers": "For every subset A of S, the nonempty ones must tile. The existential translation set is chosen within each such instance.",
+      "scope_and_credit": "Itai Benjamini, Gady Kozma, and Elad Tzalik pose this question in arXiv:2303.07956v2, §3, Question 10, p. 6. The journal version preserves it on p. 7, DOI 10.37236/14513. The authors attribute the separate dimension-one maximum of three to Donald J. Newman’s Tesselation of integers (1977), reference [4] in v2 and [7] in the journal version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The requested range includes d = 2. The reported one-dimensional value is background.",
+      "clause": "higher-dimensions",
+      "conclusion": "A single answer function assigns an attained largest size at each requested dimension.",
+      "definitions": "Fin d → ℤ is the d-fold Cartesian product of the integers.",
+      "dependencies": "Lean’s Fin, ℕ, ℤ and extended natural numbers.",
+      "hypotheses": "The dimension condition is 2 ≤ d. All positive dimensions from 2 upward are included.",
+      "nonvacuity": "The range contains d = 2 and each lattice has perfect singleton subsets.",
+      "quantifiers": "Every integer dimension d at least two is covered by its unique natural-number index.",
+      "scope_and_credit": "Itai Benjamini, Gady Kozma, and Elad Tzalik pose this question in arXiv:2303.07956v2, §3, Question 10, p. 6. The journal version preserves it on p. 7, DOI 10.37236/14513. The authors attribute the separate dimension-one maximum of three to Donald J. Newman’s Tesselation of integers (1977), reference [4] in v2 and [7] in the journal version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound includes arbitrary sets. If the value is finite it bounds all perfect sets by that finite number.",
+      "clause": "universal-bound",
+      "conclusion": "The proposed value is an upper bound on the cardinality of every perfect set.",
+      "definitions": "Set.encard records a finite cardinal as its natural value and any infinite cardinal in this countable lattice as ⊤.",
+      "dependencies": "BKTPerfectTile.Perfect and Mathlib’s Set.encard and extended-natural order.",
+      "hypotheses": "S satisfies the hereditary tiling predicate.",
+      "nonvacuity": "Perfect singleton sets ensure that any valid bound is at least one.",
+      "quantifiers": "Every perfect set in the given lattice is quantified over.",
+      "scope_and_credit": "Itai Benjamini, Gady Kozma, and Elad Tzalik pose this question in arXiv:2303.07956v2, §3, Question 10, p. 6. The journal version preserves it on p. 7, DOI 10.37236/14513. The authors attribute the separate dimension-one maximum of three to Donald J. Newman’s Tesselation of integers (1977), reference [4] in v2 and [7] in the journal version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A value of ⊤ requires an infinite perfect set. Arbitrarily large finite witnesses by themselves would leave attainment unestablished.",
+      "clause": "attainment",
+      "conclusion": "There is an actual perfect set of the stated cardinality.",
+      "definitions": "IsLargestSize conjoins attainment with the universal upper bound. Any two attained upper bounds agree by comparing their witnesses.",
+      "dependencies": "BKTPerfectTile.Perfect and Mathlib’s Set.encard.",
+      "hypotheses": "The same perfection condition and cardinality scale apply to the witness.",
+      "nonvacuity": "Perfect sets are nonempty as a family because singletons are perfect. Attainment is required at the common upper bound.",
+      "quantifiers": "At each requested dimension there must exist a perfect set attaining the proposed value.",
+      "scope_and_credit": "Itai Benjamini, Gady Kozma, and Elad Tzalik pose this question in arXiv:2303.07956v2, §3, Question 10, p. 6. The journal version preserves it on p. 7, DOI 10.37236/14513. The authors attribute the separate dimension-one maximum of three to Donald J. Newman’s Tesselation of integers (1977), reference [4] in v2 and [7] in the journal version.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7c9c3628f3f652047df0d5e2da858760a9022ff8e4dfbe76e9528c9375a00565",
+  "repository": "lean4human/L4H-20261209-034741-1E4E-BenjaminiKozmaTzalikQuestion10LargestPerfectTile",
+  "reviewer_operation": "site-review-SOgJPk3bLmMNtfmgTnFONGqWqM8X6lXm_rfD3fRR9WU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The two frozen-language statements retain the complete Question 10 in arXiv:2303.07956v2. The clauses cover all integer dimensions from two onward, disjoint translational coverage of the whole lattice, hereditary tileability over all nonempty subsets, the universal cardinality bound and its attainment. The journal text asks the same question on p. 7. The 2023 v1 uses Question 10 for periodicity and uniqueness of random tilings.",
+  "source_digest": "ee6a4c609d32b31fef36be13f58a044f0228ef588950a101d370eb6e4dd375be",
+  "target_id": "proposition"
+}
